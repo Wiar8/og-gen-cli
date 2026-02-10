@@ -1,0 +1,51 @@
+{
+  "name": "og-gen-cli",
+  "version": "1.0.0",
+  "description": "CLI tool to generate Open Graph images from localhost screenshots",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "og-gen-cli": "./bin/og-gen.js"
+  },
+  "files": [
+    "dist/",
+    "bin/",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run clean && npm run build",
+    "postinstall": "npx playwright install chromium",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "opengraph",
+    "og-image",
+    "screenshot",
+    "playwright",
+    "cli",
+    "social-media",
+    "preview"
+  ],
+  "author": {
+    "name": "Sebastián Noguera",
+    "email": "sebastian@wiar8.com",
+    "url": "https://wiar8.com"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "minimist": "^1.2.8",
+    "playwright": "^1.58.2"
+  },
+  "devDependencies": {
+    "@types/minimist": "^1.2.5",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
