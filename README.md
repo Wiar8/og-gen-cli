@@ -1,92 +1,43 @@
-# 📸 og-gen-cli
+# og-gen-cli
 
-Generate Open Graph images from your localhost with one command.
+Turn a page running on localhost into a 1200 × 630 PNG for a link preview. Built with TypeScript and Playwright.
 
-Built with ⚡ TypeScript and 🎭 Playwright.
+Suppose you’re working on a pricing page at `http://localhost:3000/pricing`. With the CLI installed and your dev server running, run:
 
----
-
-## 🚀 Quick Start
-
-```bash
-npx og-gen-cli --port 3000
+```sh
+og-gen-cli --port 3000 --route /pricing --output ./previews
 ```
 
----
+Open `./previews/og-image.png` to see the result. The command creates the directory if needed. It always writes the same filename, so use a different directory for each preview you want to keep.
 
-## 📦 Installation
+## Setup
 
-```bash
-# Global
+The package declares Node.js 18 or newer. Use a supported Node.js release. The install script downloads Chromium through Playwright.
+
+```sh
 npm install -g og-gen-cli
-
-# Local dev dependency
-npm install --save-dev og-gen-cli
 ```
 
----
+To keep the CLI local to one project, use `npm install --save-dev og-gen-cli` instead and run `npx og-gen-cli -p 3000`.
 
-## 🎯 Usage
+To contribute, run `npm ci` and `npm run build` from the repository root, then `node bin/og-gen.js -p 3000`. Use `npm run dev` to recompile on changes.
 
-```bash
-# Basic
-npx og-gen-cli -p 3000
+## Options
 
-# Specific route
-npx og-gen-cli -p 5173 -r /about
+| Flag | Meaning | Default |
+| --- | --- | --- |
+| `-p`, `--port` | Port on localhost | Required |
+| `-r`, `--route` | Path beginning with `/` | `/` |
+| `-o`, `--output` | Directory for `og-image.png` | `./OG` |
 
-# Custom output
-npx og-gen-cli -p 3000 -o ./assets/og
-```
+## What gets captured?
 
----
+The CLI checks the server root first. Chromium then opens the requested route in a fresh browser session, waits for network activity to settle, and gives animations one more second. It captures the viewport, so put anything you want in the preview above the fold.
 
-## ⚙️ Options
+If the command fails on a working route, check whether `/` also returns a successful response. If the PNG shows a login page, try a public route with sample data. The CLI creates the image; you still need to publish it and set `og:image` on your page.
 
-| Option | Alias | Required | Default | Description |
-|--------|-------|----------|---------|-------------|
-| `--port` | `-p` | ✅ | - | Server port |
-| `--route` | `-r` | ❌ | `/` | Route to screenshot |
-| `--output` | `-o` | ❌ | `./OG` | Output directory |
+The [argument parser](src/cli.ts), [capture logic](src/index.ts) and [dimensions and timeouts](src/types.ts) are separate files.
 
----
+## License
 
-## 📋 Requirements
-
-- Node.js >= 18.0.0
-- Local server running
-
-Chromium installs automatically on first run.
-
----
-
-## 🎨 Output
-
-- **File:** `og-image.png`
-- **Size:** 1200x630px (Open Graph standard)
-- **Format:** PNG
-
----
-
-## 🛠️ Development
-
-```bash
-git clone https://github.com/Wiar8/og-gen-cli.git
-cd og-gen-cli
-npm install
-npm run build
-npm run dev      # Watch mode
-```
-
----
-
-## 🤝 Contribution
-
-If you have suggestions for improvements or bug fixes, feel free to open a Pull Request!
-
-
-## 📄 License
-
-This project is licensed under the **MIT License**. See the [LICENSE](./LICENSE) file for more details.
-
-
+[MIT](LICENSE)
